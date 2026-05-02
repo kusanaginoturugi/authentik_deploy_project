@@ -160,7 +160,8 @@ server {
     location @goauthentik_proxy_signin {
         internal;
         add_header Set-Cookie $auth_cookie;
-        return 302 /outpost.goauthentik.io/start?rd=$scheme://$http_host$escaped_request_uri;
+        # nginx 標準変数には $escaped_request_uri が無いため $request_uri を使う
+        return 302 /outpost.goauthentik.io/start?rd=$scheme://$http_host$request_uri;
     }
 
     error_page 500 502 503 504 /500.html;
